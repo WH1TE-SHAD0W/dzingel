@@ -12,7 +12,8 @@
 package.json          npm workspaces: api, web
 docker-compose.yml    self-hosting stack (api + web); .env.example holds placeholders; see docs/self-hosting.md
 scripts/              root Node scripts: smoke-check.mjs, with tests for it, the CI config and docker-compose-config.test.mjs
-.github/workflows/    ci.yml (checks), smoke.yml (scheduled smoke check)
+.github/workflows/    ci.yml (checks), smoke.yml (scheduled smoke check), perf.yml (Locust, non-blocking)
+perf/                 locustfile.py, summarize.py: load test and gate (see docs/performance.md)
 api/                  Hono API (TypeScript)
   src/app.ts          createApp(db, auth) — all routes
   src/auth.ts         createAuth() — Better Auth with the username plugin
