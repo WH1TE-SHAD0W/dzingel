@@ -102,4 +102,13 @@ describe("#21 perf/locustfile.py static checks", () => {
   it('#21: seeds the group "Test Crew"', () => {
     assert.match(src, /GROUP_NAME\s*=\s*"Test Crew"/);
   });
+
+  it("#21: register payload includes acceptTerms: True, login payload does not", () => {
+    const register = src.match(/\/api\/auth\/register[^\n]*/);
+    const login = src.match(/\/api\/auth\/login[^\n]*/);
+    assert.ok(register, "register call not found");
+    assert.ok(login, "login call not found");
+    assert.match(register[0], /"acceptTerms"\s*:\s*True/);
+    assert.doesNotMatch(login[0], /acceptTerms/);
+  });
 });
