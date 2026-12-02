@@ -1,4 +1,4 @@
-# 0009. Enforce Terms acceptance on the server at registration, without storing it
+# 0010. Enforce Terms acceptance on the server at registration, without storing it
 
 - **Status:** Accepted
 - **Date:** 2026-11-22

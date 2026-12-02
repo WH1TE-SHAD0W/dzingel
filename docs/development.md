@@ -79,7 +79,7 @@ the operator/maintainer; the shipped text is a placeholder, not legal advice. So
 question 4, decided by the maintainer), NFR-04.
 
 The register form has a required checkbox `#reg-terms` with a text error; the server enforces
-`acceptTerms: true` independently (`docs/api.md`, ADR 0009).
+`acceptTerms: true` independently (`docs/api.md`, ADR 0010).
 
 ## Checks
 

@@ -29,7 +29,7 @@ Usernames are 3-30 characters of `a-z 0-9 _ .` (lowercase only). Passwords are 8
 Body: `{ "username": string, "password": string, "acceptTerms": true }`
 - `acceptTerms` must be the boolean `true` (#23 AC5, SEC-02). It is checked in the route wrapper
   **before** Better Auth is called. Missing, `false` or any non-boolean value (including the string
-  `"true"`) is rejected. The acceptance is not stored anywhere (ADR 0009).
+  `"true"`) is rejected. The acceptance is not stored anywhere (ADR 0010).
 - `201` -> `{ "user": { "id", "username" } }` and a session cookie (the new user is signed in). The
   password is never returned.
 - `400` -> `{ "error": "invalid input", "fields": { "username"?: "...", "password"?: "...", "acceptTerms"?: "..." } }`
