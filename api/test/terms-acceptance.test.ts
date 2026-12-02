@@ -84,11 +84,11 @@ describe("#23 AC7 the 400 body echoes no input", () => {
   it("submitted username, password and a hostile acceptTerms value never come back", async () => {
     const h = harness();
     const hostile = "<script>synthetic</script>";
-    const res = await reg(h, { username: "alex.dev", password: "pw-secret-synthetic-1", acceptTerms: hostile });
+    const res = await reg(h, { username: "alex.dev", password: PASSWORD, acceptTerms: hostile });
     const raw = await res.text();
     expect(res.status).toBe(400);
     expect(raw).not.toContain("alex.dev");
-    expect(raw).not.toContain("pw-secret-synthetic-1");
+    expect(raw).not.toContain(PASSWORD);
     expect(raw).not.toContain("script");
     expect(JSON.parse(raw)).toEqual({ error: "invalid input", fields: { acceptTerms: "must be accepted" } });
   });
