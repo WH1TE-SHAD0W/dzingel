@@ -31,7 +31,8 @@ def seed(environment, **_kwargs):
     host = environment.host.rstrip("/")
     s = requests.Session()
     creds = {"username": USERNAME, "password": PASSWORD}
-    res = s.post(f"{host}/api/auth/register", json=creds)
+    # Register requires explicit terms acceptance; login takes plain credentials only.
+    res = s.post(f"{host}/api/auth/register", json={**creds, "acceptTerms": True})
     if res.status_code == 409:
         res = s.post(f"{host}/api/auth/login", json=creds)
     _ok(res, 200, 201)
